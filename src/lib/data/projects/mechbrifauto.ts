@@ -1,4 +1,3 @@
-import { frames } from '../frames';
 import { INDUSTRIES, TAGS } from '../projects';
 
 export default {
@@ -8,34 +7,46 @@ export default {
 	tags: [TAGS.website],
 	industry: INDUSTRIES.automotive,
 	link: { label: 'mechbrifauto.com', url: 'https://www.mechbrifauto.com' },
-	summary:
-		'A bold, dark website for a Kampala garage that diagnoses before it repairs, with online mechanic booking.',
+	summary: `Online mechanic booking for drivers who know the symptoms but may not know the repair.`,
 	thumb: { type: 'image', src: '/projects/mechbrifauto/cover.jpg' },
-	splash: { type: 'image', fill: true, src: '/projects/mechbrifauto/hero.jpg' },
+	splash: {
+		type: 'image',
+		fill: true,
+		alt: `Mechbrif workshop footage above the service booking link`,
+		src: '/projects/mechbrifauto/homepage.jpg'
+	},
 	mediaPath: '/projects/mechbrifauto/',
-	overview: `Mechbrif Auto is a garage in Namugongo, Kampala, built on a simple frustration with garages that guess, overcharge and explain nothing. They scan every car with Autel diagnostic equipment before touching it and hand over a written report after. The site needed to carry that confidence: a black, workshop-grade look, tall condensed type, a single signal red, and a booking form that works as well at the roadside as at a desk.`,
+	overview: `A warning light tells a driver something is wrong. It rarely tells them which service to book. We designed Mechbrif’s website around that uncertainty, from the first explanation of a diagnostic scan to the choice of a garage or mobile visit.`,
 	sections: [
 		{
-			type: 'list',
-			title: 'What we built',
-			list_items: [
-				`<strong>“Your car deserves surety.”</strong> A headline over a strip of real workshop footage, with “Book a service” as the first thing you can do.`,
-				`<strong>Proof up front.</strong> Vehicles serviced, years operating and digital reports for every job, followed by why diagnosis comes first.`,
-				`<strong>Full-spectrum services.</strong> Computerised diagnosis, engine work, suspension and steering, general repair, road rescue and panel beating, each with what’s included and a direct booking link.`,
-				`<strong>Booking without a phone call.</strong> Choose the garage or an on-site visit, the vehicle and the service (or “not sure, run a diagnosis”), and the team confirms on WhatsApp within the hour.`
-			]
+			type: 'paragraph',
+			title: `What does a diagnostic scan cover?`,
+			body: `<p>We put a photograph of the scanner beside the checks a mechanic performs. Drivers can see what the garage will investigate, from engine fault codes to braking systems, and start a booking directly from that explanation.</p>`
 		},
-		{ type: 'images', cols: 1, images: frames('d-home', 8) },
-		{ type: 'images', cols: 3, images: [...frames('m-home', 6), 'm-menu.jpg'] },
 		{
 			type: 'images',
 			cols: 1,
-			images: [...frames('d-services', 4), ...frames('d-about', 3), ...frames('d-book', 2)]
+			images: [
+				{
+					src: 'diagnosis.jpg',
+					alt: `Diagnostic equipment, a checklist of vehicle systems and the button to book that service`
+				}
+			]
+		},
+		{
+			type: 'paragraph',
+			title: `Bring the mechanic to the car`,
+			body: `<p>Drivers choose between the Namugongo garage and an on-site visit, describe their vehicle and pick a service. Anyone unsure of the fault can request a diagnosis. The garage gets the details it needs to follow up.</p>`
 		},
 		{
 			type: 'images',
-			cols: 3,
-			images: [...frames('m-services', 2), ...frames('m-about', 2), ...frames('m-book', 2)]
+			cols: 1,
+			images: [
+				{
+					src: 'booking.jpg',
+					alt: `Mechanic booking form with garage and mobile options, vehicle details and a service selector`
+				}
+			]
 		}
 	]
 };

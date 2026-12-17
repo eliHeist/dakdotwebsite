@@ -6,6 +6,7 @@
 
 	let { data }: PageProps = $props();
 	const s = $derived(data.study);
+	const web = $derived(s.lines.includes('web'));
 	const next = $derived(data.next);
 </script>
 
@@ -13,7 +14,8 @@
 	<title>{s.title} | Dakdot</title>
 	<meta
 		name="description"
-		content={`${s.title}: ${s.lines.map((l) => LINES[l].name).join(' and ')} by Dakdot${s.industry ? ` for ${s.industry}` : ''}.`}
+		content={s.summary ??
+			`${s.title}: ${s.lines.map((l) => LINES[l].name).join(' and ')} by Dakdot${s.industry ? ` for ${s.industry}` : ''}.`}
 	/>
 </svelte:head>
 
@@ -25,6 +27,9 @@
 				All work
 			</a>
 			<h1 use:splitWords>{s.title}</h1>
+			{#if web && s.summary}
+				<p class="intro">{s.summary}</p>
+			{/if}
 
 			<dl class="facts">
 				<div>
@@ -70,7 +75,7 @@
 		</header>
 
 		{#if s.splash}
-			<figure class="wrap splash">
+			<figure class="wrap splash" class:web>
 				{#if s.splash.type === 'video'}
 					<video src={s.splash.src} poster={s.splash.poster} muted loop playsinline autoplay
 					></video>
@@ -137,6 +142,13 @@
 			{/if}
 		{/each}
 
+		{#if web}
+			<section class="wrap two">
+				<h2>What should your website help customers do?</h2>
+				<div><RollButton label="Talk to Dakdot" href="/contact" /></div>
+			</section>
+		{/if}
+
 		{#if next}
 			<nav class="wrap next" aria-label="Next project">
 				<a href={next.href} data-cursor="Next">
@@ -195,6 +207,16 @@
 		letter-spacing: -0.045em;
 		line-height: 0.92;
 		text-wrap: balance;
+	}
+	.intro {
+		margin-top: 1.5rem;
+		max-width: 44ch;
+		font-size: clamp(1.25rem, 2vw, 2rem);
+		line-height: 1.3;
+		color: var(--color-mute);
+	}
+	.splash.web img {
+		max-height: none;
 	}
 	.facts {
 		margin-top: 2.5rem;

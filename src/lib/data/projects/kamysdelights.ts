@@ -1,4 +1,3 @@
-import { frames } from '../frames';
 import { INDUSTRIES, TAGS } from '../projects';
 
 export default {
@@ -8,36 +7,46 @@ export default {
 	tags: [TAGS.website],
 	industry: INDUSTRIES.facilitymgt,
 	link: { label: 'kamysdelights.com', url: 'https://www.kamysdelights.com' },
-	summary:
-		'One website for three businesses: cleaning, laundry and catering in Kampala, each with its own page and a WhatsApp quote one tap away.',
+	summary: `One site for three services, with a different path to a quote for each.`,
 	thumb: { type: 'image', src: '/projects/kamysdelights/cover.jpg' },
-	splash: { type: 'image', fill: true, src: '/projects/kamysdelights/hero.jpg' },
+	splash: {
+		type: 'image',
+		fill: true,
+		alt: `Kamy’s cleaning, laundry and catering homepage`,
+		src: '/projects/kamysdelights/homepage.jpg'
+	},
 	mediaPath: '/projects/kamysdelights/',
-	overview: `Kamy's Delights keeps homes, offices and factories clean, collects and returns laundry for free, and caters weddings, parties and corporate events with cakes baked to order. The challenge was to present three quite different services as one trustworthy company, and to turn visits into WhatsApp conversations, which is how their customers actually book.`,
+	overview: `A facilities manager looking for a cleaning crew and a couple ordering a wedding cake have very different questions. We brought cleaning, laundry and catering together on one homepage, then gave each service its own way to start a WhatsApp conversation.`,
 	sections: [
 		{
-			type: 'list',
-			title: 'What we built',
-			list_items: [
-				`<strong>One promise, three services.</strong> “Clean spaces, fresh linen & delightful food.” A soft, warm hero puts all three side by side, with opening hours, both offices and free laundry pick-up right under the headline.`,
-				`<strong>A page for each line of business.</strong> Cleaning (with residential, commercial, industrial and specialised sub-pages), laundry and dry cleaning, and catering and bakery, each with its own process, FAQs and call to action.`,
-				`<strong>WhatsApp first.</strong> “Get a quote on WhatsApp” is the primary action everywhere, with a floating chat button and a call option as backup.`,
-				`<strong>Privacy-respecting analytics.</strong> Microsoft Clarity loads only after the visitor accepts, through a consent banner that links to the privacy policy.`
-			]
+			type: 'paragraph',
+			title: `A home or an office?`,
+			body: `<p>We split cleaning by type of space. A homeowner can check what a residential clean covers, while an office manager can go straight to commercial cleaning and ask for a quote for their building.</p>`
 		},
-		{ type: 'images', cols: 1, images: frames('d-home', 8) },
-		{ type: 'images', cols: 3, images: [...frames('m-home', 6), 'm-menu.jpg'] },
 		{
 			type: 'images',
 			cols: 1,
-			images: [...frames('d-cleaning', 4), ...frames('d-laundry', 3), ...frames('d-catering', 3)]
+			images: [
+				{
+					src: 'cleaning.jpg',
+					alt: `Residential and commercial cleaning cards with photographs and service checklists`
+				}
+			]
+		},
+		{
+			type: 'paragraph',
+			title: `Planning a cake order`,
+			body: `<p>A customer ordering for an event needs to know how early to book and what size to ask for. We put lead times, cake types, flavours and sizes together so they can bring those choices to the bakery in their first message.</p>`
 		},
 		{
 			type: 'images',
-			cols: 3,
-			images: [...frames('m-cleaning', 2), ...frames('m-laundry', 2), ...frames('m-catering', 2)]
-		},
-		{ type: 'images', cols: 1, images: [...frames('d-about', 3), ...frames('d-contact', 2)] },
-		{ type: 'images', cols: 3, images: ['m-about-01.jpg', 'm-contact-01.jpg'] }
+			cols: 1,
+			images: [
+				{
+					src: 'bakery.jpg',
+					alt: `Bakery guide showing cake options, advance notice, flavours and sizes`
+				}
+			]
+		}
 	]
 };

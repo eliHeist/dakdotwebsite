@@ -21,6 +21,7 @@ export type CaseStudy = {
 	year?: number;
 	tags: string[];
 	lines: LineId[];
+	summary?: string;
 	overviewHtml?: string;
 	overviewText?: string[];
 	goals: string[];
@@ -91,6 +92,7 @@ export function fromLocalModule(mod: Any): CaseStudy {
 		year: mod.year,
 		tags,
 		lines: lines.length ? lines : ['brand'],
+		summary: mod.summary,
 		overviewHtml: mod.overview,
 		goals: mod.goals ?? [],
 		link: mod.link?.url
@@ -100,7 +102,7 @@ export function fromLocalModule(mod: Any): CaseStudy {
 				}
 			: undefined,
 		splash: mod.splash?.src
-			? { type: mod.splash.type ?? 'image', src: mod.splash.src, alt: mod.title }
+			? { type: mod.splash.type ?? 'image', src: mod.splash.src, alt: mod.splash.alt ?? mod.title }
 			: undefined,
 		sections,
 		source: 'local'
