@@ -115,6 +115,18 @@
 						{/each}
 					</div>
 				</section>
+			{:else if sec.type === 'film'}
+				<section class="wrap two film">
+					<div>
+						<h2>{sec.title}</h2>
+						<p class="prose">{sec.body}</p>
+					</div>
+					<video controls playsinline preload="none" poster={sec.poster} aria-label={sec.title}>
+						<source src={sec.src} type="video/mp4" />
+						{#if sec.webm}<source src={sec.webm} type="video/webm" />{/if}
+						<track kind="captions" label="English" srclang="en" src={sec.captions} />
+					</video>
+				</section>
 			{:else if sec.type === 'paragraph'}
 				<section class="wrap two">
 					<h2>{sec.title ?? ''}</h2>
@@ -317,6 +329,20 @@
 		height: 8px;
 		border-radius: 50%;
 		background: var(--color-paper);
+	}
+
+	.film {
+		align-items: center;
+	}
+	.film p {
+		margin-top: 1.5rem;
+	}
+	.film video {
+		justify-self: center;
+		width: min(100%, 44vh, 28rem);
+		aspect-ratio: 9 / 16;
+		border-radius: 24px;
+		background: var(--color-ink-3);
 	}
 
 	.images {

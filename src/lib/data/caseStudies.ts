@@ -9,6 +9,15 @@ import { LINE_IDS, type LineId, type StationMedia } from './network';
 
 export type CaseImage = { src: string; alt: string };
 export type CaseSection =
+	| {
+			type: 'film';
+			title: string;
+			body: string;
+			src: string;
+			webm?: string;
+			poster: string;
+			captions: string;
+	  }
 	| { type: 'images'; title?: string; cols: 1 | 2 | 3; narrow: boolean; images: CaseImage[] }
 	| { type: 'paragraph'; title?: string; html?: string; text?: string[] }
 	| { type: 'list'; title?: string; html?: string[]; text?: string[] };
@@ -76,6 +85,16 @@ export function fromLocalModule(mod: Any): CaseStudy {
 						? { src: media(img), alt: `${mod.title}: project image` }
 						: { src: media(img.src), alt: img.alt ?? `${mod.title}: project image` }
 				)
+			});
+		} else if (s.type === 'film') {
+			sections.push({
+				type: 'film',
+				title: title ?? mod.title,
+				body: s.body,
+				src: media(s.src),
+				webm: s.webm ? media(s.webm) : undefined,
+				poster: media(s.poster),
+				captions: media(s.captions)
 			});
 		} else if (s.type === 'paragraph') {
 			sections.push({ type: 'paragraph', title, html: s.body });
