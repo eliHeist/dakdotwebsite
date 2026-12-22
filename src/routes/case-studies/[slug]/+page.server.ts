@@ -1,7 +1,12 @@
 import { error } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
 import { loadLocalCaseStudy, loadRemoteCaseStudy } from '$lib/data/caseStudies';
-import { loadLocalStations, loadRemoteStations, mergeStations } from '$lib/data/network';
+import {
+	isIndependentConcept,
+	loadLocalStations,
+	loadRemoteStations,
+	mergeStations
+} from '$lib/data/network';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 // Local case studies prerender; remote-only ones render on request.
@@ -18,7 +23,9 @@ export const load: PageServerLoad = async ({ params, fetch }) => {
 	// Remote wins on the same slug when it carries content; a bare remote listing
 	// never replaces a richer local case study.
 	const remoteHasContent =
-		!!remoteStudy && (remoteStudy.sections.length > 0 || !!remoteStudy.overviewText);
+		!isIndependentConcept(slug) &&
+		!!remoteStudy &&
+		(remoteStudy.sections.length > 0 || !!remoteStudy.overviewText);
 	const study = (remoteHasContent ? remoteStudy : loadLocalCaseStudy(slug)) ?? remoteStudy;
 	if (!study) error(404, 'We could not find that project.');
 

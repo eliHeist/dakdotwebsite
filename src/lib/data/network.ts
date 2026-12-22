@@ -256,10 +256,16 @@ export async function loadRemoteStations(
 	}
 }
 
+// Preserve the local disclosure on both portfolio cards and case study pages.
+export const isIndependentConcept = (slug: string) => slug === 'amos' || slug === 'thupu';
+
 export function mergeStations(local: Station[], remote: Station[]): Station[] {
 	const bySlug = new Map<string, Station>();
 	for (const s of local) bySlug.set(s.slug, s);
-	for (const s of remote) bySlug.set(s.slug, s);
+	for (const s of remote) {
+		if (isIndependentConcept(s.slug) && bySlug.has(s.slug)) continue;
+		bySlug.set(s.slug, s);
+	}
 	return [...bySlug.values()].sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 }
 

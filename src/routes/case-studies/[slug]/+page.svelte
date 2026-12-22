@@ -27,7 +27,7 @@
 				All work
 			</a>
 			<h1 use:splitWords>{s.title}</h1>
-			{#if web && s.summary}
+			{#if s.summary}
 				<p class="intro">{s.summary}</p>
 			{/if}
 
@@ -124,7 +124,12 @@
 					<video controls playsinline preload="none" poster={sec.poster} aria-label={sec.title}>
 						<source src={sec.src} type="video/mp4" />
 						{#if sec.webm}<source src={sec.webm} type="video/webm" />{/if}
-						<track kind="captions" label="English" srclang="en" src={sec.captions} />
+						{#if sec.captions}<track
+								kind="captions"
+								label="English"
+								srclang="en"
+								src={sec.captions}
+							/>{/if}
 					</video>
 				</section>
 			{:else if sec.type === 'paragraph'}
@@ -339,8 +344,9 @@
 	}
 	.film video {
 		justify-self: center;
-		width: min(100%, 44vh, 28rem);
-		aspect-ratio: 9 / 16;
+		width: auto;
+		max-width: 100%;
+		max-height: 78vh;
 		border-radius: 24px;
 		background: var(--color-ink-3);
 	}

@@ -16,7 +16,7 @@ export type CaseSection =
 			src: string;
 			webm?: string;
 			poster: string;
-			captions: string;
+			captions?: string;
 	  }
 	| { type: 'images'; title?: string; cols: 1 | 2 | 3; narrow: boolean; images: CaseImage[] }
 	| { type: 'paragraph'; title?: string; html?: string; text?: string[] }
@@ -94,7 +94,7 @@ export function fromLocalModule(mod: Any): CaseStudy {
 				src: media(s.src),
 				webm: s.webm ? media(s.webm) : undefined,
 				poster: media(s.poster),
-				captions: media(s.captions)
+				captions: s.silent ? undefined : media(s.captions)
 			});
 		} else if (s.type === 'paragraph') {
 			sections.push({ type: 'paragraph', title, html: s.body });
